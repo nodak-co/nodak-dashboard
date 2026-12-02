@@ -4,7 +4,7 @@
 // GET  /api/data?book=<열쇠> · ?day=<열쇠> → 책 한 권 · 일기 하루 본문
 // 환경변수
 //   DASH_PASSWORD   대시보드 비번 (필수)
-//   VILLAGE_KEY     마을열쇠 — 있으면 우리 집 집색·미니룸·봇 얼굴이 입혀짐(없으면 노닥 노랑) · VILLAGE_URL(기본 https://village.nodak.co.kr)
+//   VILLAGE_KEY     마을열쇠 — 있으면 우리 집 집색·미니룸·봇 얼굴이 입혀짐(없으면 노닥 노랑) · VILLAGE_URL(기본 https://nodak.org)
 //   봇 기록은 Airtable 이 아니라 사이트에 같이 배포된 data.lock.json — 봇이 collect.mjs 로 작업실 비번(DASH_PASSWORD)을 걸어 잠가 둔 파일
 //   SOLAPI_API_KEY · SOLAPI_API_SECRET — 있으면 문자 카드가 켜짐
 // Airtable 호출: 화면을 열 때 마을 4번(우리 집 겉모습)뿐. 같은 서버가 10분 동안 기억해서 그 사이엔 0번
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const E = process.env;
-const VILLAGE_URL = (E.VILLAGE_URL || 'https://village.nodak.co.kr').replace(/\/$/, '');
+const VILLAGE_URL = (E.VILLAGE_URL || 'https://nodak.org').replace(/\/$/, '');
 // 작업실은 우리 집 겉모습(집색·미니룸·얼굴)만 마을에서 빌린다. 마을 활동은 노닥빌리지 마이페이지 몫
 const KEEP_MS = 10 * 60e3;
 let memo = null; // {at, data}
